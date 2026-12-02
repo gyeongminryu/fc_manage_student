@@ -29,6 +29,41 @@ public class Student {
   public String getAddress() {
     return address;
   }
+
+  //가독성이 안 좋아짐
+  //setter는 객체지향에서 캡슐화를 떨어트리기 때문에 비추
+//  public void setActivated(boolean activated) {
+//    if(activated != this.activated){
+//      this.activated = activated;
+//    }
+//
+//    if(activated && this.activated){
+//      throw new IllegalArgumentException();
+//    }
+//
+//    if(!activated && !this.activated){
+//      throw new IllegalArgumentException();
+//    }
+//  }
+
+
+  public void activate() {
+    if(this.activated){
+      throw new IllegalArgumentException();
+    }
+
+    this.activated = true;
+  }
+
+  public void deactivate() {
+    if(!this.activated){
+      throw new IllegalArgumentException();
+    }
+
+    this.activated = false;
+
+  }
+
   public boolean isActivate() {
     return activated;
   }
